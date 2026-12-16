@@ -245,7 +245,7 @@ export function dashboardPage(d) {
   <h2>Next steps</h2>
   <div class="promo">
     <div class="card cd"><h3>Get your channel reviewed live</h3><div class="small muted">Creative Direct Live reviews business channels on the show, live on YouTube. Find out why your videos aren't selling, for free.</div><a class="btn" href="${esc(cd.review)}" target="_blank" rel="noopener">Apply for a review →</a></div>
-    <div class="card"><h3>Free guide: turn your editor into a creative director</h3><div class="small muted">The system Creative Direct uses so a business owner spends under 5 hours a week on YouTube and still grows.</div><a class="btn ghost" href="${esc(cd.guide)}" target="_blank" rel="noopener">Get the guide →</a></div>
+    <div class="card"><h3>Hand the channel to your editor</h3><div class="small muted">The Hand-off guide walks you through turning your editor into a Creative Director, with a scorecard and checklists that save.</div><a class="btn ghost" href="/admin/guide">Open the Hand-off guide →</a></div>
     <div class="card"><h3>Want videos that sell, made for you?</h3><div class="small muted">Creative Direct runs YouTube for business owners: strategy, scripting, thumbnails, editing, publishing and reporting.</div><a class="btn ghost" href="${esc(cd.apply)}" target="_blank" rel="noopener">Work with Creative Direct →</a></div>
     <div class="card"><h3>Outgrown this? ${esc(revtrack.name)}</h3><div class="small muted">${esc(revtrack.blurb)} ${esc(CONFIG.name)} is the free starting point; ${esc(revtrack.name)} is the full version.</div><a class="btn ghost" href="${esc(revtrack.url)}" target="_blank" rel="noopener">See ${esc(revtrack.name)} →</a></div>
   </div>

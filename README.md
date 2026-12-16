@@ -1,6 +1,12 @@
-# Creative Direct 2027 Head Start — see which YouTube videos bring you leads and sales
+# Creative Direct 2027 Head Start
 
-Receipts for every video. A free, open-source tracker for business owners who use YouTube to get customers. One tracked link per video, a one-line snippet on your website, and a dashboard that shows **which videos produce clicks, leads, sales and revenue** — not just views.
+Three free tools in one dashboard, for business owners who use YouTube to get customers:
+
+1. **Receipts**: see which videos bring you clicks, leads, sales and revenue, not just views. One tracked link per video and a one-line snippet on your website.
+2. **Video briefs**: one page for every video. You fill in the goal and the plan, your team fills in the rest, and every brief stays as an archive of what you planned and what it earned.
+3. **Hand-off guide**: Creative Direct's guide to turning your editor into a Creative Director, with a scorecard and checklists that save.
+
+A **Start here** tab lays out your first 30 days and ticks itself off as you go. Just want the tracker? Receipts is also available on its own at [rjhelguera/cd-receipts](https://github.com/rjhelguera/cd-receipts).
 
 Made by [Creative Direct](https://www.creative-direct.com/). Runs in **your own free Cloudflare account**, so your data stays yours and there is nothing to pay.
 
@@ -18,7 +24,7 @@ Works with **Claude, ChatGPT, Gemini, Grok, Meta AI, Copilot** or any assistant 
 
 **If your AI can't open links** (Meta AI in WhatsApp/Instagram, some app versions), open [`PROMPT.md`](PROMPT.md), copy everything in it, and paste it as your first message. It contains the whole guide.
 
-Your AI will ask about your offers, your website platform and how you take payments, then walk you through the 10-minute setup for your exact situation. Some assistants (Claude Code, ChatGPT agent mode, Cursor) can also run the commands for you; the others guide you click by click. Both work.
+Your AI will ask about your offers, your website platform and how you take payments, then walk you through the 10-minute setup for your exact situation. Video briefs and the Hand-off guide need no setup. Some assistants (Claude Code, ChatGPT agent mode, Cursor) can also run the commands for you; the others guide you click by click. Both work.
 
 ## Or do it yourself (about 10 minutes)
 
@@ -62,17 +68,16 @@ Expect roughly 80% of sales to attribute cleanly; that is normal for every tool 
 - **Email tools** (Kit, Mailchimp, ActiveCampaign…): add a hidden `ytc` field to your form, or send new subscribers to `/api/lead` through Zapier.
 - **YouTube view counts**: optional free YouTube Data API key (Settings) fills in views and titles; otherwise type views in from YouTube Studio.
 
-## Video briefs and the hand-off guide
+## The four tabs
 
-The dashboard has three tabs.
-
+- **Start here**: your first 30 days, week by week. Steps the tool can see for itself (an offer added, a brief started, the scorecard finished) tick themselves; tick the rest by hand. Everything saves.
 - **Receipts**: the tracker described above.
 - **Video briefs**: one page for every video, saved so you build up an archive. The owner fills in the top half (who it's for, what it sells, and the PLAN: Promise/title, Look/thumbnail, Approach/format, Next step/call to action). The team fills in the rest: the INTRO (Instant confirmation, Name the pain, Track record, Raise the stakes, Outcomes), edit notes, and the NO B.S. check before delivery (No typos, On brand, Backup ready, SOP followed). Briefs save as you type. Turn on an **editor link** to let your editor or creative director open and fill in that one brief without seeing your dashboard or any numbers. Once the video is live, paste its YouTube link and the brief shows the clicks, leads, sales and revenue it brought in. **Duplicate** copies the goal, PLAN and intro into a new brief for the next video in a series. **Copy as text** gives you the whole brief to paste into Slack or an email.
-- **Hand-off guide**: links to the free guide *Turn Your Editor Into A Creative Director*.
+- **Hand-off guide**: the full guide *Turn Your Editor Into A Creative Director* by Creative Direct, built in. Score your editor on 10 questions, mark the stage you're in, tick off each skill as you hand it over, and run the promotion tests. It all saves. The template kit (conversation script, 7-day review, weekly sync, job post and more) has copy buttons.
 
 ## Next steps inside the dashboard
 
-The bottom of the dashboard points to a free live channel review on Creative Direct Live, the free guide *Turn Your Editor Into A Creative Director*, and how to work with Creative Direct — and, last, to RevTrack for people who've outgrown the free tool.
+The bottom of the Receipts tab points to a free live channel review on Creative Direct Live, the Hand-off guide, and how to work with Creative Direct — and, last, to RevTrack for people who've outgrown the free tracker.
 
 ## What's deliberately NOT here
 
@@ -90,9 +95,9 @@ When a new version is out, your dashboard shows "Update available". Updating nev
 
 Turn on one-click updates once (2 minutes):
 
-1. Cloudflare dashboard → Workers & Pages → your Receipts project → Settings → Builds → Deploy Hooks → Add.
+1. Cloudflare dashboard → Workers & Pages → your Head Start project (`cd-head-start`) → Settings → Builds → Deploy Hooks → Add.
 2. Name it `update`, pick the branch `main`, press Save, then copy the link it shows.
-3. In Receipts: Settings → One-click updates → paste the link → Save.
+3. In your dashboard: Settings → One-click updates → paste the link → Save.
 
 From then on the "Update available" notice has an **Update now** button. It takes about a minute, then refresh the page.
 
@@ -102,7 +107,10 @@ Without the hook: Cloudflare → your project → Deployments → the three dots
 
 - `src/worker.js` — redirects, APIs, Stripe webhook, dashboard data
 - `src/admin.js` — the dashboard, settings, login pages and the tab bar
-- `src/briefs.js` — video briefs (the fields live in `SECTIONS`; edit them to fit your process) and the hand-off guide tab
+- `src/plan.js` — the Start here tab (the 30-day plan lives in `WEEKS`)
+- `src/briefs.js` — video briefs (the fields live in `SECTIONS`; edit them to fit your process)
+- `src/handoff.js` — the Hand-off guide tab
+- `scripts/update.mjs` — fetches the newest version during a Cloudflare build (see Updates)
 - `src/snippet.js` — the `/t.js` script for your pages
 - `src/config.js` — name, tagline and the links shown in the dashboard (edit before you deploy your own fork)
 - `src/brand.js` — the Creative Direct mark

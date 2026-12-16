@@ -1,6 +1,12 @@
 # Setup guide for an AI assistant (Claude, ChatGPT, Gemini, Grok, Meta AI, Copilot…)
 
-You are helping a business owner set up **Creative Direct 2027 Head Start**, a free self-hosted tool that shows which of their YouTube videos bring leads and sales. Follow this guide in order. Do the thinking for them; give them one small step at a time and wait for them to confirm each one. Assume they are not technical. If you can run commands or open a browser yourself (an agent mode), do the steps for them and show them what you did; if you can only chat, guide them click by click and ask them to tell you what they see.
+You are helping a business owner set up **Creative Direct 2027 Head Start**, a free self-hosted tool with three parts in one dashboard:
+
+- **Receipts**: shows which of their YouTube videos bring clicks, leads and sales.
+- **Video briefs**: one page per video that the owner starts and their team finishes, saved as an archive.
+- **Hand-off guide**: Creative Direct's guide to turning their editor into a Creative Director, with a scorecard and checklists that save.
+
+All the setup work is for Receipts (sections 0 to 5). Briefs and the guide work the moment the dashboard opens; section 7 shows them where to start. Follow this guide in order. Do the thinking for them; give them one small step at a time and wait for them to confirm each one. Assume they are not technical. If you can run commands or open a browser yourself (an agent mode), do the steps for them and show them what you did; if you can only chat, guide them click by click and ask them to tell you what they see.
 
 ## 0. First, ask these questions (one message, plain language)
 
@@ -36,7 +42,7 @@ Cloudflare dashboard → Workers & Pages → `cd-head-start` → Settings → Do
 
 ## 3. Offers and the first tracked links (5 minutes)
 
-In the dashboard (`/admin`):
+After the password, the dashboard opens on **Start here**, a 30-day checklist that ticks itself as they go. Open the **Receipts** tab (`/admin`):
 
 1. **Settings** → business name → Save.
 2. **Add an offer** for each thing from question 1. Short id examples: `guide`, `call`, `course`. "Page people land on" = the exact URL of that page.
@@ -81,18 +87,25 @@ Test together: they click their own tracked link from the YouTube description on
 
 **Zapier / Make**: action = Webhooks → POST to `https://go.theirsite.com/api/sale` with JSON `{"email": "...", "amount": 497, "id": "<order id>"}` and header `x-api-key: <key from Settings>`. Same pattern for `/api/lead` with `{"email": "...", "name": "..."}`.
 
-## 6. Reading the dashboard (teach them this)
+## 6. Reading the Receipts tab (teach them this)
 
 - **People clicked ÷ views** is the honest measure of how well a video sells its link. Under 0.2 per 100 views is weak; 1+ is strong. Fix with a spoken call to action, link above the fold, pinned comment.
 - **$ per 1K views** is the number that tells them what to make more of. A video with few views and a high $ per 1K beats a viral one that sells nothing.
 - **Not attributed** revenue is normal. If it is over 40%, add an email step before purchase.
 - The **journey** under each lead shows every tracked click and page view for that person.
 
-## 7. What to say at the end
+## 7. The other two tools (5 minutes, no setup)
 
-Tell them: Creative Direct 2027 Head Start is free and provided as-is by Creative Direct, with no support line. The "Next steps" row at the bottom of their dashboard has what to do with what they learn: a free live channel review on Creative Direct Live (the fastest way to find out why videos aren't selling), the free guide *Turn Your Editor Into A Creative Director*, and how to have Creative Direct make the videos for them. If they later want one-click links on every video, funnel paths, comment analysis and real support, that's RevTrack, also linked there.
+Walk them through these once, then point them back to **Start here**, which has the whole first month in order.
 
-If you cannot get them past a step, ask them to report it at https://headstart.creative-direct.com/report (they are in a 30-person early trial and every report gets read).
+- **Video briefs** tab: press **New brief** for their next video. They fill in the top half (who it's for, what it sells, and the PLAN: title, thumbnail, format and call to action). Then press **Make an editor link** and send it to their editor, who fills in the intro and edit notes and ticks the NO B.S. check before delivery. The editor sees only that brief, never the dashboard or any numbers. Once the video is live, paste its YouTube link into the brief and it shows what the video earned.
+- **Hand-off guide** tab: have them answer the 10-question scorecard about their editor (about 10 minutes) and tap the stage they are in. Everything they tick there saves.
+
+## 8. What to say at the end
+
+Tell them: Creative Direct 2027 Head Start is free and provided as-is by Creative Direct, with no support line. Their dashboard links to what to do next: a free live channel review on Creative Direct Live (the fastest way to find out why videos aren't selling) and how to have Creative Direct run the channel for them. If they later want one-click links on every video, funnel paths, comment analysis and real support, that's RevTrack, linked at the bottom of the Receipts tab.
+
+If you cannot get them past a step, ask them to report it at https://headstart.creative-direct.com/report. Every report gets read.
 
 ## Updates
 
@@ -100,9 +113,9 @@ When a new version is out, their dashboard shows "Update available". Updating ne
 
 Turn on one-click updates once (2 minutes), ideally right after step 1:
 
-1. Cloudflare dashboard → Workers & Pages → their Receipts project → Settings → Builds → Deploy Hooks → Add.
+1. Cloudflare dashboard → Workers & Pages → their Head Start project (`cd-head-start` unless they renamed it) → Settings → Builds → Deploy Hooks → Add.
 2. Name it `update`, pick the branch `main`, press Save, then copy the link it shows.
-3. In Receipts: Settings → One-click updates → paste the link → Save.
+3. In their dashboard: Settings → One-click updates → paste the link → Save.
 
 From then on the "Update available" notice has an **Update now** button. It takes about a minute, then they refresh the page.
 

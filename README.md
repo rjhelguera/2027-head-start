@@ -1,14 +1,4 @@
-# Creative Direct 2027 Head Start
-
-Three free tools in one dashboard for business owners who use YouTube to get customers:
-
-1. **Receipts**: see which videos bring you clicks, leads, sales and revenue.
-2. **Video briefs**: one page for every video that you start and your team finishes, saved as an archive.
-3. **Hand-off guide**: how to turn your editor into a creative director, so YouTube stops running through you.
-
-Receipts is also available on its own at [rjhelguera/cd-receipts](https://github.com/rjhelguera/cd-receipts).
-
-## Receipts
+# Creative Direct 2027 Head Start — see which YouTube videos bring you leads and sales
 
 Receipts for every video. A free, open-source tracker for business owners who use YouTube to get customers. One tracked link per video, a one-line snippet on your website, and a dashboard that shows **which videos produce clicks, leads, sales and revenue** — not just views.
 
@@ -93,6 +83,20 @@ One-click rewriting of every description on your channel, funnel-path visualisat
 - Cloudflare's free plan covers 100,000 requests a day and 5 GB of database. For a business channel that is effectively unlimited.
 - Free tool, provided as-is under the MIT licence. There is no support line. Issues and pull requests are welcome on GitHub.
 - You are responsible for your own privacy notice. The tracker stores: click time, link code, country, referring page, browser string, an anonymous visitor id, and the emails/names you send it. No IP addresses are stored.
+
+## Updates
+
+When a new version is out, your dashboard shows "Update available". Updating never touches your data or your settings.
+
+Turn on one-click updates once (2 minutes):
+
+1. Cloudflare dashboard → Workers & Pages → your Receipts project → Settings → Builds → Deploy Hooks → Add.
+2. Name it `update`, pick the branch `main`, press Save, then copy the link it shows.
+3. In Receipts: Settings → One-click updates → paste the link → Save.
+
+From then on the "Update available" notice has an **Update now** button. It takes about a minute, then refresh the page.
+
+Without the hook: Cloudflare → your project → Deployments → the three dots on the top row → Retry build. Cloudflare refuses this on a project's very first build ("Cannot retry a build that was created with a seed_repo override"), so set up the hook in that case. Step by step: https://headstart.creative-direct.com/update
 
 ## Files
 

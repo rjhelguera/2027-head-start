@@ -6,14 +6,16 @@
   "license": "MIT",
   "scripts": {
     "dev": "wrangler dev --local",
-    "deploy": "wrangler deploy"
+    "deploy": "node scripts/update.mjs && wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.45.0"
   },
   "cloudflare": {
     "bindings": {
-      "DB": { "description": "The database that stores your clicks, leads and sales. Keep the default name." }
+      "DB": {
+        "description": "The database that stores your clicks, leads and sales. Keep the default name."
+      }
     }
   }
 }

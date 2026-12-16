@@ -51,6 +51,7 @@ details summary{cursor:pointer;color:var(--muted);text-decoration:underline dott
 .tabbar{display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid var(--border);margin:0 0 20px}.tabbar .mark{width:34px;color:#fff;flex:none;margin:0 6px 9px 0}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.tabs a{padding:12px 14px;text-decoration:none;color:var(--muted);font:800 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.1em;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}.tabs a:hover{color:var(--text)}.tabs a.on{color:#fff;border-bottom-color:var(--red)}
 .tabbar .acts{display:flex;gap:6px;margin-bottom:7px;flex:none}
+@media(max-width:700px){.tabbar{flex-wrap:wrap;gap:6px 12px}.tabbar .acts{margin:0 0 0 auto;flex-wrap:wrap;justify-content:flex-end}.tabbar .tabs{flex-basis:100%;order:3}}
 .r{opacity:0;transform:translateY(16px);transition:opacity .55s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.r.in{opacity:1;transform:none}
 @media(max-width:800px){.kpi .v{font-size:26px}.row{grid-template-columns:1fr}.grid2{grid-template-columns:1fr !important}.brand .mark{width:40px}}
 `;
@@ -59,9 +60,9 @@ export function layout(title, body, extra = '') {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(MARK.replace('class="mark"','style="color:%23fff;background:%23D20009;padding:8%25"'))}"><style>${CSS}</style></head><body>${body}${extra}<script>requestAnimationFrame(()=>document.querySelectorAll('.r').forEach((e,i)=>{e.style.setProperty('--d',(Math.min(i,8)*.06)+'s');e.classList.add('in')}))</script></body></html>`;
 }
 
-// The three tabs every signed-in page shares: Receipts, Video briefs, Hand-off guide.
+// The tabs every signed-in page shares: Start here, Receipts, Video briefs, Hand-off guide.
 export function tabs(active, business = '') {
-  const t = [['receipts', '/admin', 'Receipts'], ['briefs', '/admin/briefs', 'Video briefs'], ['guide', '/admin/guide', 'Hand-off guide']];
+  const t = [['start', '/admin/start', 'Start here'], ['receipts', '/admin', 'Receipts'], ['briefs', '/admin/briefs', 'Video briefs'], ['guide', '/admin/guide', 'Hand-off guide']];
   return `<div class="tabbar">${MARK}<nav class="tabs" aria-label="${esc(business || CONFIG.name)}">${t.map(([k, href, label]) => `<a href="${href}" class="${k === active ? 'on' : ''}">${label}</a>`).join('')}</nav>
   <div class="acts">${CONFIG.cd.report ? `<a class="btn ghost sm" href="${esc(CONFIG.cd.report)}" target="_blank" rel="noopener">Report a problem</a>` : ''}<a class="btn ghost sm" href="/admin/settings">Settings</a><a class="btn ghost sm" href="/admin/logout">Log out</a></div></div>`;
 }

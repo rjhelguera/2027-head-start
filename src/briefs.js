@@ -221,29 +221,3 @@ export function briefPage({ b, shared, saveUrl, origin, offers, links, result, n
   </script>`;
   return layout((b.title || 'Untitled brief') + ' · ' + CONFIG.name, body, CSS + js);
 }
-
-/* ---------- hand-off guide tab ---------- */
-export function guidePage({ business }) {
-  const cd = CONFIG.cd;
-  const body = `<main class="wrap">${tabs('guide', business)}
-  <div class="kicker">Hand-off guide</div><h1>Get YouTube off <em>your plate</em></h1>
-  <p class="muted" style="max-width:660px">Receipts shows you which videos make money. Briefs give your team one page to run with on every video. The last piece is someone who owns it, so the channel doesn’t wait on you.</p>
-  <div class="grid2" style="margin-top:16px">
-    <div class="card" style="border-color:rgba(210,0,9,.35);box-shadow:0 0 0 1px rgba(210,0,9,.25),0 14px 40px rgba(210,0,9,.12)">
-      <h3 style="color:var(--text)">Free guide</h3><h2 style="margin:4px 0 10px">Turn your editor into a creative director</h2>
-      <div class="small muted">How Creative Direct grows an editor into a “Dir-editor” who also plans videos, and then into a full creative director who owns the channel’s strategy. Real examples from channels we run.</div>
-      <p style="margin-bottom:0"><a class="btn" href="${esc(cd.guide)}" target="_blank" rel="noopener">Get the guide →</a></p>
-    </div>
-    <div class="card"><h3>How the three fit together</h3>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><div><b><a href="/admin">Receipts</a></b><div class="small muted">See which videos bring in leads and sales, not just views.</div></div></div>
-        <div class="step"><div class="n">2</div><div><b><a href="/admin/briefs">Video briefs</a></b><div class="small muted">Every video starts from one page. You decide the goal and the PLAN, and your team runs the rest.</div></div></div>
-        <div class="step"><div class="n">3</div><div><b>The guide</b><div class="small muted">Hand the briefs to someone who can fill in more of them over time, until they own the channel.</div></div></div>
-      </div></div>
-  </div>
-  <h2>Rather have it done for you?</h2>
-  <div class="promo"><div class="card"><h3>Creative Direct</h3><div class="small muted">We run YouTube for business owners: strategy, scripting, thumbnails, editing, publishing and reporting.</div><a class="btn ghost" href="${esc(cd.apply)}" target="_blank" rel="noopener">Work with Creative Direct →</a></div>
-    <div class="card"><h3>Get your channel reviewed live</h3><div class="small muted">Creative Direct Live reviews business channels on the show, for free.</div><a class="btn ghost" href="${esc(cd.review)}" target="_blank" rel="noopener">Apply for a review →</a></div></div>
-  </main>`;
-  return layout('Hand-off guide · ' + CONFIG.name, body, CSS);
-}

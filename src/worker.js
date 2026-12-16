@@ -12,7 +12,9 @@
 //   GET  /admin/guide      the hand-off guide tab
 //   GET  /b/<token>        a single brief shared with an editor (only when the owner turns its link on)
 import { dashboardPage, settingsPage, loginPage, setupPage, layout, esc } from './admin.js';
-import { briefsListPage, briefPage, guidePage, STATUSES, BRIEF_KEYS, CHECK_KEYS } from './briefs.js';
+import { briefsListPage, briefPage, STATUSES, BRIEF_KEYS, CHECK_KEYS } from './briefs.js';
+import { handoffPage, HANDOFF_KEY } from './handoff.js';
+import { planPage, PLAN_KEY } from './plan.js';
 import { SNIPPET } from './snippet.js';
 import { CONFIG } from './config.js';
 import { MARK } from './brand.js';
@@ -260,7 +262,7 @@ async function admin(p, req, env, url) {
       const salt = rid(); await meta.set(env, 'admin_salt', salt); await meta.set(env, 'admin_hash', await sha256(salt + pw));
       await meta.set(env, 'session_secret', crypto.randomUUID() + crypto.randomUUID());
       await meta.set(env, 'api_key', rid() + rid());
-      return new Response(null, { status: 303, headers: { Location: url.origin + '/admin?n=' + encodeURIComponent('Welcome! Start by adding an offer.'), 'set-cookie': await sessionCookie(env) } });
+      return new Response(null, { status: 303, headers: { Location: url.origin + '/admin/start', 'set-cookie': await sessionCookie(env) } });
     }
     return html(setupPage({}));
   }
@@ -272,7 +274,13 @@ async function admin(p, req, env, url) {
   }
   if (p === '/admin/logout') return new Response(null, { status: 303, headers: { Location: url.origin + '/admin', 'set-cookie': setCookie(SESS, '', 0) } });
   if (!(await isAdmin(req, env))) return html(loginPage({}), 401);
-  if (p === '/admin/guide') return html(guidePage({ business: (await meta.get(env, 'business_name')) || '' }));
+  if (p === '/admin/guide') return html(handoffPage({ business: (await meta.get(env, 'business_name')) || '', state: safeJSON(await meta.get(env, HANDOFF_KEY)) || {} }));
+  if (p === '/admin/start') return html(planPage({ business: (await meta.get(env, 'business_name')) || '', state: safeJSON(await meta.get(env, PLAN_KEY)) || {}, auto: await planAuto(env) }));
+  if ((p === '/admin/state/handoff' || p === '/admin/state/plan') && req.method === 'POST') {
+    const raw = await req.text(); if (raw.length > 20000) return json({ ok: false, error: 'too big' }, 413);
+    const v = safeJSON(raw); if (!v || typeof v !== 'object' || Array.isArray(v)) return json({ ok: false, error: 'bad data' }, 400);
+    await meta.set(env, p.endsWith('handoff') ? HANDOFF_KEY : PLAN_KEY, JSON.stringify(v)); return json({ ok: true });
+  }
   if (p === '/admin/briefs' || p.startsWith('/admin/briefs/')) return adminBriefs(p, req, env, url);
 
   if (req.method === 'POST') {
@@ -386,6 +394,26 @@ async function saveBrief(env, b, body) {
   return { ok: true };
 }
 const wantsJSON = req => (req.headers.get('content-type') || '').includes('json') || !(req.headers.get('content-type') || '').includes('form');
+
+// What the "Start here" plan can tick by itself.
+async function planAuto(env) {
+  const n = async sql => { try { return (await env.DB.prepare(sql).first('n')) || 0; } catch { return 0; } };
+  const briefs = (await env.DB.prepare('SELECT share, video_id, data FROM briefs').all().catch(() => ({ results: [] }))).results || [];
+  const h = safeJSON(await meta.get(env, HANDOFF_KEY)) || {};
+  return {
+    offers: await n('SELECT COUNT(*) n FROM offers') > 0,
+    links: await n('SELECT COUNT(*) n FROM links') > 0,
+    events: await n('SELECT COUNT(*) n FROM events') > 0,
+    sales: await n('SELECT COUNT(*) n FROM sales') > 0,
+    briefs: briefs.length > 0,
+    shared: briefs.some(b => b.share),
+    linked: briefs.some(b => b.video_id),
+    nobs: briefs.some(b => { const d = safeJSON(b.data) || {}; return d.c_typos && d.c_brand && d.c_backup && d.c_sop; }),
+    score: Object.values(h.score || {}).filter(v => v != null).length >= 10,
+    handed: !!(h.handed && h.handed[0]),
+    stage: Number.isInteger(h.stage),
+  };
+}
 
 async function adminBriefs(p, req, env, url) {
   const business = (await meta.get(env, 'business_name')) || '';
